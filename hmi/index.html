@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ایستگاه آزمون فرمان برقی · EPP</title>
+  <link rel="stylesheet" href="panel.css">
+  <script src="panel.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></div><div><strong>EPP TEST BENCH</strong><small>ایستگاه آزمون فرمان برقی</small></div></div>
+    <nav aria-label="بخش‌های پنل">
+      <button data-page="operator" class="selected"><span aria-hidden="true">◈</span> آزمون قطعه</button>
+      <button data-page="history"><span aria-hidden="true">▤</span> سوابق و گزارش</button>
+      <button data-page="diagnostics"><span aria-hidden="true">⌁</span> پایش و دیاگ</button>
+      <button data-page="recipes"><span aria-hidden="true">▦</span> دستورهای آزمون</button>
+      <button data-page="station"><span aria-hidden="true">⊕</span> فیکسچر و کالیبراسیون</button>
+      <button data-page="audit"><span aria-hidden="true">◷</span> رویدادها</button>
+    </nav>
+    <div class="sidebar-foot"><span class="station-icon">01</span><div><strong>ایستگاه ۰۱</strong><small>پنل پیشنهادی · نسخهٔ ۰٫۱</small></div></div>
+  </aside>
+  <div class="shell">
+    <header class="topbar">
+      <div class="breadcrumb"><span>تست‌بنچ فرمان برقی</span><span aria-hidden="true">‹</span><strong id="breadcrumb">آزمون قطعه</strong></div>
+      <div class="top-actions">
+        <button id="demo-button" class="pill warn">◉ شبیه‌سازی <span aria-hidden="true">⌄</span></button>
+        <label class="role-label"><span>نمای نقش</span><select id="role" aria-label="نمای نقش"><option value="operator">اپراتور</option><option value="quality">کیفیت</option><option value="engineering">مهندسی</option></select></label>
+      </div>
+    </header>
+    <main id="view"></main>
+    <footer class="footer">
+      <div class="footer-status"><span class="dot ok" id="footer-dot"></span><span id="footer-status"></span><span class="divider"></span><span>وضعیت‌ها و اعداد این پنل شبیه‌سازی شده‌اند</span></div>
+      <div class="footer-actions"><button id="stop" class="button stop">■ توقف آزمون</button><button id="start" class="button primary"></button></div>
+    </footer>
+  </div>
+  <dialog id="dialog"></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

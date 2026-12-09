@@ -41,3 +41,13 @@ Open [the HMI demo](hmi/index.html) in a browser. It starts paused mid-test. Res
 ## Project history
 
 The first commit is a filtered import of local commit `6dda32b31f496a825445a6931173371b1528932d`. It retains the original author, committer, dates and commit message. Its hash changes because the import extracts source, omits customer material, hardware design files and machine exports, and substitutes documentation network addresses. The current portfolio additions were committed separately.
+
+## Related STM32 prototype history
+
+A separate CubeIDE workspace in the EPP firmware archive contains the `universal` STM32F1 prototype. The three commits record `Ali Jafari` as the Git author. Ali Saadatpour identifies these changes as his work. The original author field is retained for comparison with the archive. The STM32H743 FreeRTOS test-bench baseline above remains the lineage of this repository.
+
+| Original commit | Author date | Subject |
+| --- | --- | --- |
+| `91d8c6deae3991c3ab6cccd5534cd8b5994a10dd` | 2026-08-21 | initial commit |
+| `701f0f8409d21685c80ab4b2fc0bce113e61792e` | 2026-08-24 | feat: added auto bus off management |
+| `8c97e3f53196a5444d4c26b4b3d5507e8a9c8887` | 2026-08-25 | fix: fixed can bit timing |

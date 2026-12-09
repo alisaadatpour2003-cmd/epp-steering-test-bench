@@ -8,6 +8,18 @@ The STM32H743 firmware uses FreeRTOS and CANopenNode. TIM7 schedules a 1 kHz cyc
 
 The recorder stages fixed-width 32-byte samples in SDRAM and writes the completed archive to SD through FatFs. UDP carries a live monitor stream. The TCP handoff verifies and acknowledges the complete archive. A live UDP gap and an archive record drop have different meanings. [Firmware architecture](firmware/Docs/ARCHITECTURE.md) · [Binary protocol](firmware/Docs/LOG_PROTOCOL.md)
 
+## Trajectory execution and hardware evidence
+
+The motion firmware generates position references point by point and sends cyclic setpoints to the Delta ASDA-A2. In the retained IPM implementation, RPDO1 carries the position setpoints and encoder feedback is used to monitor following error. A short physical test exercised this command and feedback path.
+
+The [commissioning clip](media/h7-servo-commissioning.mp4) shows physical servo motion. The October 2026 bring-up note describes the STM32H7 generating and sending position setpoints during a separate CSP experiment. The clip demonstrates actuation. The drive mode is documented in the accompanying note.
+
+| Period | Work |
+| --- | --- |
+| August–October 2026 | Reviewed candidate bench scenarios and analyzed vehicle-side CAN and SENT captures. |
+| October 2026 | Brought up STM32H7 trajectory generation on the physical servo and developed the feedback and logging path. |
+| November–December 2026 | Preserved the FreeRTOS firmware baseline and worked with the team on the bench test sequence and operator interface. The browser demo illustrates that workflow. |
+
 ## Run the offline examples
 
 Run the two commands below from the repository root with Python 3.10 or later. The example creates synthetic telemetry, checks UDP and archive CRCs, confirms corruption rejection, and converts the archive to CSV in a temporary directory. It opens no sockets and requires no hardware.
@@ -29,4 +41,3 @@ Open [the HMI demo](hmi/index.html) in a browser. It starts paused mid-test. Res
 ## Project history
 
 The first commit is a filtered import of local commit `6dda32b31f496a825445a6931173371b1528932d`. It retains the original author, committer, dates and commit message. Its hash changes because the import extracts source, omits customer material, hardware design files and machine exports, and substitutes documentation network addresses. The current portfolio additions were committed separately.
-
